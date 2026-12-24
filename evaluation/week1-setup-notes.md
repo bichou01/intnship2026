@@ -50,7 +50,7 @@ The model runs locally through Ollama. An external API key was not needed for th
 
 ## 3. Setup commands and reproducible workflow
 
-The repository had already been cloned when this setup session started. The commands below record the working setup procedure from its project directory. Fork ownership and the final push still need to be verified before submission.
+The repository had already been cloned when this setup session started. The commands below record the working setup procedure from its project directory. The personal fork and the initial Week 1 push were subsequently verified, as recorded in Section 8.
 
 ### 3.1 Install the recommended Python runtime
 
@@ -133,6 +133,32 @@ Then open **http://localhost:8501** in the browser.
 `NO_PROXY` tells HTTP clients to connect directly to these local addresses instead of routing those requests through an environment proxy. This resolved the observed `503` error when the application called Ollama.
 
 This PowerShell environment setting applies to the current terminal session and processes started from it. In a new terminal, set it again before starting Streamlit. Keep the Streamlit terminal open while using the application; stop the server with `Ctrl+C`.
+
+### 3.6 Connect the personal fork and submit Week 1
+
+The personal fork is `https://github.com/bichou01/intnship2026`. The existing local checkout was reused by renaming the original remote to `upstream` and adding the personal fork as `origin`:
+
+```powershell
+git remote rename origin upstream
+git remote add origin https://github.com/bichou01/intnship2026.git
+git remote -v
+```
+
+The remote check showed:
+
+- `origin`: `https://github.com/bichou01/intnship2026.git`
+- `upstream`: `https://github.com/rollinrock/intnship2026.git`
+
+Only the two Week 1 deliverables were staged and submitted:
+
+```powershell
+git add evaluation/week1-setup-notes.md evaluation/week1-app-screenshot.png
+git diff --cached --stat
+git commit -m "Document week 1 setup and successful app run"
+git push -u origin internship
+```
+
+The staged summary listed exactly two files. Commit `f7c0d6c` was created and pushed successfully, and the local `internship` branch was set to track `origin/internship`. Git's LF-to-CRLF warning concerned Windows line-ending conversion; it did not prevent the commit or push.
 
 ## 4. Problems encountered and solutions
 
@@ -218,9 +244,9 @@ The report remains in `output/report.md`, as required for runtime outputs. The R
 - [x] Failure report generated and opened at `output/report.md`.
 - [x] Setup commands, versions, problems, and solutions documented in this file.
 - [x] Save the app screenshot as **`evaluation/week1-app-screenshot.png`**.
-- [ ] Verify that the submission remote is the intended personal fork.
-- [ ] Review and commit the Week 1 notes and screenshot, then push the commit to the fork.
+- [x] Verify that the submission remote is the intended personal fork.
+- [x] Review and commit the Week 1 notes and screenshot, then push the commit to the fork.
 
 The saved [app screenshot](week1-app-screenshot.png) shows the application's recommendations, follow-up checks, and the confirmation that `output/report.md` was saved. An additional screenshot showing the sample question and expanded tool-call trace would provide more context.
 
-At this review, `origin` points to `https://github.com/rollinrock/intnship2026.git`. The personal fork must be confirmed and configured as the push destination before submission. The notes and screenshot have not yet been committed or pushed.
+The initial submission was verified on GitHub at [commit f7c0d6c](https://github.com/bichou01/intnship2026/commit/f7c0d6c578e69cc9717a34e140d8fd84075c57d6). It contains both Week 1 files in the personal repository `bichou01/intnship2026`. These checklist confirmations document that successful initial submission.
